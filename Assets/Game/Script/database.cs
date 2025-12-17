@@ -1,7 +1,9 @@
+using GameMatchCard;
 using SimpleJSON;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 
 public class database : MonoBehaviour
@@ -14,6 +16,7 @@ public class database : MonoBehaviour
 
     public enum SaveDataType { saveInLocal, saveInResources }
     public SaveDataType saveDataType;
+    public Transform levelholder;
 
     public void Awake()
     {
@@ -74,8 +77,39 @@ public class database : MonoBehaviour
                     savedLevelData.Add(level);
 
                 }
+
+                GameControl.Instance.currentLevelIndex= savedLevelData.Last().levelIndex+1;
+
+                for (int i = 0;i < levelholder.transform.childCount; i++)
+                {
+                    if(i== savedLevelData.Last().levelIndex+1)
+                    {
+                        levelholder.transform.GetChild(i).gameObject.SetActive(true);
+                        GameControl.Instance.levels = levelholder.transform.GetChild(i);
+                    }
+                    else
+                    {
+                        levelholder.transform.GetChild(i).gameObject.SetActive(false);
+
+                    }
+
+                }
+
+                foreach (Transform item in GameControl.Instance.levels)
+                {
+                    GameControl.Instance.cards.Add(item.GetComponent<Card>());
+                }
             }
 
+        }
+        else
+        {
+            foreach (Transform item in GameControl.Instance.levels)
+            {
+               GameControl.Instance.cards.Add(item.GetComponent<Card>());
+            }
+
+              GameControl.Instance.currentLevelIndex = 0;
         }
     }
 

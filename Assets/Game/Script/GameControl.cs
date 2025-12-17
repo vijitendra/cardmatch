@@ -11,10 +11,8 @@ public class GameControl : MonoBehaviour
     public List<Card> selectedcard = new List<Card>();
 
     [Header("Level")]
-    public int clickCount;
-    public bool isDoubletap;
     public Transform levels;
-    [SerializeField] private int currentLevelIndex;
+    public int currentLevelIndex;
     [SerializeField] private int nextLevelIndex;
 
 
@@ -37,12 +35,7 @@ public class GameControl : MonoBehaviour
 
     public void Start()
     {
-        foreach (Transform item in levels)
-        {
-            cards.Add(item.GetComponent<Card>());
-        }
-
-        currentLevelIndex = 0;
+       
     }
 
     public void CheckMatchCard()
